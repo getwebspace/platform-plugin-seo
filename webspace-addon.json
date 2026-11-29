@@ -1,0 +1,7 @@
+{
+    "name": "SearchOptimization",
+    "description": "Search engine optimization plugin, generates XML files: SiteMap, Google Merchant Feed, Yandex Market",
+    "type": "plugin",
+    "foldername": "SearchOptimization",
+    "classname": "SearchOptimizationPlugin"
+}
