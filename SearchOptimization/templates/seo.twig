@@ -1,68 +1,26 @@
-<li class="nav-item dropdown hidden-caret">
-    <a class="nav-link" data-toggle="dropdown" href="#" aria-expanded="false">
-        <i class="fas fa-robot"></i>
-    </a>
-    <div class="dropdown-menu quick-actions quick-actions-info animated fadeIn" style="width: 300px;">
-        <div class="quick-actions-header">
-            <span class="title mb-1">SEO</span>
-            <span class="subtitle op-8">Для ботов и интеграций</span>
-        </div>
-        <div class="quick-actions-scroll scrollbar-outer">
-            <div class="quick-actions-items">
-                <form action="/cup/task/run" method="post" class="row m-0">
-                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\SiteMapTask" class="col-6 p-0 btn btn-link">
-                        <div class="quick-actions-item">
-                            <i class="fas fa-file-alt"></i>
-                            <span class="text">Сгенерировать SiteMap</span>
-                        </div>
-                    </button>
-                    <a href="/xml/sitemap" class="col-6 p-0 btn btn-link" target="_blank">
-                        <div class="quick-actions-item" style="border-color: #f1f1f1;">
-                            <i class="far fa-external-link-alt"></i>
-                            <span class="text">Открыть</span>
-                        </div>
-                    </a>
-
-                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\YandexYMLTask" class="col-6 p-0 btn btn-link">
-                        <div class="quick-actions-item">
-                            <i class="fas fa-file-alt"></i>
-                            <span class="text">Сгенерировать Yandex YML</span>
-                        </div>
-                    </button>
-                    <a href="/xml/yml" class="col-6 p-0 btn btn-link" target="_blank">
-                        <div class="quick-actions-item" style="border-color: #f1f1f1;">
-                            <i class="far fa-external-link-alt"></i>
-                            <span class="text">Открыть</span>
-                        </div>
-                    </a>
-
-                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\HotlineXMLTask" class="col-6 p-0 btn btn-link">
-                        <div class="quick-actions-item">
-                            <i class="fas fa-file-alt"></i>
-                            <span class="text">Сгенерировать Hotline XML</span>
-                        </div>
-                    </button>
-                    <a href="/xml/htl" class="col-6 p-0 btn btn-link" target="_blank">
-                        <div class="quick-actions-item" style="border-color: #f1f1f1;">
-                            <i class="far fa-external-link-alt"></i>
-                            <span class="text">Открыть</span>
-                        </div>
-                    </a>
-
-                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\GMFTask" class="col-6 p-0 btn btn-link">
-                        <div class="quick-actions-item">
-                            <i class="fas fa-file-alt"></i>
-                            <span class="text">Сгенерировать GMF</span>
-                        </div>
-                    </button>
-                    <a href="/xml/gmf" class="col-6 p-0 btn btn-link" target="_blank">
-                        <div class="quick-actions-item" style="border-color: #f1f1f1;">
-                            <i class="far fa-external-link-alt"></i>
-                            <span class="text">Открыть</span>
-                        </div>
-                    </a>
-                </form>
-            </div>
-        </div>
-    </div>
+<li>
+    {% embed 'mixin/ui/dropdown.twig' with {label: 'SEO', align: 'end'} %}
+        {% block trigger %}<span class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground">{{ icon('bot', 'size-4') }}</span>{% endblock %}
+        {% block menu %}
+            <form action="/cup/task/run" method="post" class="w-72 p-1">
+                <div class="px-2 py-1.5"><div class="text-sm font-medium">SEO</div><div class="text-xs text-muted-foreground">Для ботов и интеграций</div></div>
+                <div class="flex items-center">
+                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\SiteMapTask" class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-accent">{{ icon('file-text', 'size-4 text-muted-foreground') }}<span class="truncate">Сгенерировать SiteMap</span></button>
+                    <a href="/xml/sitemap" target="_blank" title="Открыть" class="inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent">{{ icon('external-link', 'size-4') }}</a>
+                </div>
+                <div class="flex items-center">
+                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\YandexYMLTask" class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-accent">{{ icon('file-text', 'size-4 text-muted-foreground') }}<span class="truncate">Сгенерировать Yandex YML</span></button>
+                    <a href="/xml/yml" target="_blank" title="Открыть" class="inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent">{{ icon('external-link', 'size-4') }}</a>
+                </div>
+                <div class="flex items-center">
+                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\HotlineXMLTask" class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-accent">{{ icon('file-text', 'size-4 text-muted-foreground') }}<span class="truncate">Сгенерировать Hotline XML</span></button>
+                    <a href="/xml/htl" target="_blank" title="Открыть" class="inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent">{{ icon('external-link', 'size-4') }}</a>
+                </div>
+                <div class="flex items-center">
+                    <button type="submit" name="task" value="Plugin\SearchOptimization\Tasks\GMFTask" class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-accent">{{ icon('file-text', 'size-4 text-muted-foreground') }}<span class="truncate">Сгенерировать GMF</span></button>
+                    <a href="/xml/gmf" target="_blank" title="Открыть" class="inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent">{{ icon('external-link', 'size-4') }}</a>
+                </div>
+            </form>
+        {% endblock %}
+    {% endembed %}
 </li>
