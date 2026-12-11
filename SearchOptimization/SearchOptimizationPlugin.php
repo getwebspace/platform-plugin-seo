@@ -21,7 +21,7 @@ class SearchOptimizationPlugin extends AbstractPlugin
                         '<a href="/xml/htl" target="_blank">Hotline</a>, ' .
                         '<a href="/robots.txt" target="_blank">robots.txt</a>';
     const AUTHOR = 'Aleksey Ilyin';
-    const AUTHOR_SITE = 'https://getwebspace.org';
+    const AUTHOR_SITE = 'https://github.com/getwebspace';
     const VERSION = '11.0.0';
 
     public function __construct(ContainerInterface $container)
